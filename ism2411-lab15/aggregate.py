@@ -19,7 +19,10 @@ by_region["aov"]= by_region["revenue"] / by_region["order_id"] # average order v
 
 print(by_region.sort_values("aov", ascending=False))
 
-print("---Exercise 1---")
+# ==========================================
+# EXERCISE 1: Revenue by Region
+# ==========================================
+# Business question: Which region generates the most revenue? 
 
 by_region = (df.groupby("region")["revenue"].sum().reset_index()
              .sort_values("revenue", ascending=False))
@@ -36,7 +39,10 @@ plt.close()
 
 # The South region generated the highest revenue at $605,454.95. 
 
-print("---Exercise 2---")
+# ==========================================
+# EXERCISE 2: Monthly Revenue Trend
+# ==========================================
+# Business question: Which month has the highest revenue?
 
 df["month"] = df["order_date"].dt.month 
 
@@ -72,12 +78,16 @@ print("Percentage above average:", percentage)
 
 # December had the highest revenue at $199,684.11, which was 26.48% above the average monthly revenue.
 
-print("---Exercise 3---")
+# ==========================================
+# EXERCISE 3: Order Size Distribution
+# ==========================================
+# Business question: How is order revenue distributed?
 
 plt.figure(figsize=(10, 5))
 plt.hist(df["revenue"], bins=20, color="#E0E496")
 plt.title("Order Size Distribution")
-plt.xlabel("Number of Orders")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
 plt.tight_layout()
 plt.savefig("charts/q3_order_distribution.png")
 plt.close()
@@ -88,9 +98,10 @@ print("Skewness:", df["revenue"].skew())
 
 # The distribution is strongly right-skewed because the mean ($409.32) is much higher than the median ($144.99). This means a few unusually large orders are pulling the average upward.
 
-print("---Exercise 4---")
-
-# Buisness question: Which product category has the highest average order value? 
+# ==========================================
+# EXERCISE 4: Average Order Value by Category
+# ==========================================
+# Business question: Which product category has the highest average order value? 
 # A bar chart makes it easy to compare average order values across categories 
 
 category_aov = df.groupby("product_category").agg(
@@ -116,6 +127,51 @@ plt.ylabel("Average Order Value ($)")
 plt.tight_layout()
 plt.savefig("charts/q4_custom.png")
 plt.close()
+
+# ==========================================
+# EXERCISE 5: Seaborn Version
+# ==========================================
+# Business question: How does revenue compare across regions?
+# Seaborn version of Q1.
+# Seaborn makes the chart with less formatting code. 
+
+plt.figure(figsize=(10, 5))
+sns.barplot(data=by_region, x="region", y="revenue", color="#E496BA")
+plt.title("Total Revenue by Region - Seaborn")
+plt.xlabel("Region")
+plt.ylabel("Revenue ($)")
+plt.tight_layout()
+plt.savefig("charts/q1_revenue_by_region.png")
+plt.close()
+
+# One difference is that Seaborn creates the bar chart with less code.
+
+# ==========================================
+# EXERCISE 6: Multiple Aggregations
+# ==========================================
+# Business question: Which region has the most orders and highest average order value?
+
+by_region = df.groupby("region").agg(
+    total_revenue=("revenue", "sum"),
+    order_count=("order_id", "count")
+).reset_index()
+
+by_region["average_order_value"] = (
+    by_region["total_revenue"]/by_region["order_count"]
+)
+
+print(by_region)
+
+print("Region with most orders:")
+print(by_region.loc[by_region["order_count"].idxmax()])
+
+print("Region with highest average order value:")
+print(by_region.loc[by_region["average_order_value"].idxmax()])
+
+# The South region had the most orders with 1,465.
+# The North region had the highest average order value at $454.00.
+
+
 
 
 
