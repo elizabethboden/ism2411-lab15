@@ -71,3 +71,51 @@ print("Peak revenue:", peak_revenue)
 print("Percentage above average:", percentage)
 
 # December had the highest revenue at $199,684.11, which was 26.48% above the average monthly revenue.
+
+print("---Exercise 3---")
+
+plt.figure(figsize=(10, 5))
+plt.hist(df["revenue"], bins=20, color="#E0E496")
+plt.title("Order Size Distribution")
+plt.xlabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png")
+plt.close()
+
+print("Median order size:", df["revenue"].median())
+print("Mean order size:", df["revenue"].mean())
+print("Skewness:", df["revenue"].skew())
+
+# The distribution is strongly right-skewed because the mean ($409.32) is much higher than the median ($144.99). This means a few unusually large orders are pulling the average upward.
+
+print("---Exercise 4---")
+
+# Buisness question: Which product category has the highest average order value? 
+# A bar chart makes it easy to compare average order values across categories 
+
+category_aov = df.groupby("product_category").agg(
+    total_revenue=("revenue", "sum"),
+    order_count=("order_id", "count")
+).reset_index()
+
+category_aov["average_order_value"] = (
+    category_aov["total_revenue"]/category_aov["order_count"]
+)
+
+category_aov = category_aov.sort_values(
+    "average_order_value", ascending=False
+)
+
+print(category_aov)
+
+plt.figure(figsize=(10,5))
+plt.bar(category_aov["product_category"], category_aov["average_order_value"], color="#EDBB97")
+plt.title("Average Order Value by Product Category")
+plt.xlabel("Product Category")
+plt.ylabel("Average Order Value ($)")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
+plt.close()
+
+
+
