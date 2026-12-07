@@ -1,3 +1,13 @@
+# 1. All four charts show their main findings clearly through their titles
+# and labels. I would keep the chart types but add more explanation to the
+# histogram so the negative values are clearer.
+# 2. Q1: The South region generated $605,454.95, which was 27.83% above the
+# average regional revenue. Q2: December generated $199,684.11, which was 26.48% 
+# above the average monthly revenue. Q3: The mean was $409.32 and the median was
+# $144.99, showing that the distribution is right-skewed. 
+# 3. The hardest part was grouping the data and calculating averages. I also 
+# needed practice formatting dates and creating charts.  
+
 import pandas as pd
 import matplotlib.pyplot as plt 
 import seaborn as sns 
